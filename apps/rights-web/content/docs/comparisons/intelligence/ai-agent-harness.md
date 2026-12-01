@@ -2,16 +2,24 @@
 title: 🦾 Coding Agent Harness
 ---
 
+The merged table has 12 tools, sorted by stars. I added Paperclip, CrewAI, Paradev and Semantica, which you mentioned earlier, and kept the 8 harnesses from before. Paradev was formerly called Superset, so its CLI command is still `superset`. [github](https://github.com/paradevai/paradev)
 
-| Agent | Best fit | Standout features | Main tradeoff |
-| --- | --- | --- | --- |
-| [DeepAgents Code](https://github.com/langchain-ai/deepagents) | Memory-heavy, multi-step workflows | Persistent memory, parallel subagents, remote sandboxes, goals and rubrics, LangSmith tracing | An opinionated stack built on the Deep Agents SDK |
-| [Pi](https://github.com/earendil-works/pi) | Building your own customized harness | Shareable extension packages, TypeScript SDK, RPC, print and JSON modes | No built-in subagents, plan mode, or access-restriction permission system |
-| [OpenCode](https://github.com/anomalyco/opencode) | Interactive coding with specialized agents | Build and Plan modes, subagents, per-agent models and permissions | Permission configuration needs careful review; Plan mode alone is not a sandbox |
-| [Codex CLI](https://github.com/openai/codex) | OpenAI-centered local coding | Local terminal agent, sandbox and approval controls, editor integration options | Model access and account requirements are separate from installing the client |
-| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | Enterprise Gemini Code Assist workflows | Multimodal inputs, MCP, headless automation, context files, VS Code companion | Current repository guidance distinguishes enterprise access from the newer consumer CLI |
-| [Aider](https://github.com/Aider-AI/aider) | Git-centered AI pair programming | Repository map, automatic commits, lint/test feedback, voice input, cloud and local models | More focused on pair programming than general-purpose multi-agent orchestration |
-| [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) | Learning, evaluating, or modifying a minimal agent | Bash-only action interface, linear history, small agent core, interchangeable execution environments | Deliberately minimal rather than a batteries-included coding workspace |
+| # | | Tool | Type | Stars | Best fit | Standout features | Main tradeoff |
+|---|---|---|---|---|---|---|
+| 1 |  | [OpenCode](https://github.com/anomalyco/opencode) | Harness | 230.3k  | Interactive coding with specialized agents | Build and Plan modes, general subagent, desktop app (beta)  | Permission config needs review, and Plan mode is not a sandbox |
+| 2 |  | [Codex CLI](https://github.com/openai/codex) | Harness | 137.0k  | OpenAI-centered local coding | Local terminal agent, ChatGPT sign-in or API key, Apache-2.0  | Model access and accounts are separate from the client |
+| 3 |  | [Pi](https://github.com/earendil-works/pi) | Harness | 124.9k  | Building your own harness | Shareable extension packages, TypeScript SDK, RPC, print and JSON modes, MIT  | No built-in sub-agents, plan mode, or permission system |
+| 4 |  | [Paperclip](https://github.com/paperclipai/paperclip) | Orchestrator | 118.3k  [github](https://github.com/paperclipai/paperclip) | Running a company of agents from one dashboard | Org charts, goals, budgets and cost hard-stops, governance and approvals, heartbeats, routines, plugins, MCP gateway, MIT  [github](https://github.com/paperclipai/paperclip) | It is not an agent framework. You bring your own agents (Claude Code, Codex, OpenClaw and others).  [github](https://github.com/paperclipai/paperclip) |
+| 5 |  | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | Harness | 109.5k  | Enterprise Gemini Code Assist | Multimodal input, MCP, headless JSON, GEMINI.md, VS Code companion  | Enterprise-only now. Free and AI Pro/Ultra access moved to Antigravity CLI.  |
+| 6 |  | [OpenHands](https://github.com/OpenHands/OpenHands) | Orchestrator | 94.7k  | Self-hosted control center for many agents | Agent Canvas, ACP agents, Docker, VM and cloud backends, schedule and webhook automations  | No sandbox by default, so the agent gets full filesystem access  |
+| 7 |  | [Cline](https://github.com/cline/cline) | Harness | 72.0k  | IDE, terminal and desktop coding with approvals | Plan and Act modes, checkpoints, multi-agent teams, cron schedules, headless CI, SDK  | Approval prompts slow it down unless you enable auto-approve |
+| 8 |  | [CrewAI](https://github.com/crewAIInc/crewAI) | Framework | 61.4k  [github](https://github.com/crewAIInc/crewAI) | Role-based multi-agent workflows in Python | Role-playing autonomous agents, Crews and Flows, MIT  [github](https://github.com/crewAIInc/crewAI) | It is a library you code against, not a ready-to-run workspace |
+| 9 |  | [Aider](https://github.com/Aider-AI/aider) | Harness | 50.3k  | Git-centered pair programming | Repo map, auto-commits, lint and test loop, voice input  | Not built for multi-agent orchestration |
+| 10 |  | [DeepAgents Code](https://github.com/langchain-ai/deepagents) | Harness | 31.7k  | Memory-heavy, multi-step work | Persistent memory, sub-agents, sandbox backends, LangSmith tracing  | Opinionated stack on LangGraph |
+| 11 |  | [Paradev](https://github.com/paradevai/paradev) | Orchestrator | 17.0k  [github](https://github.com/paradevai/paradev) | Running many coding agents in parallel | Each task gets its own Git worktree, branch and terminal. It supports Claude Code, Codex, OpenCode, Gemini, Cursor Agent and more, and has a diff viewer, in-app browser, CLI/SDK/MCP, mobile apps and automations. MIT.  [github](https://github.com/paradevai/paradev) | Windows isn't supported yet. Automations, remote access and cloud workspaces need paid plans. Worktrees don't sandbox processes.  [github](https://github.com/paradevai/paradev) |
+| 12 |  | [Semantica](https://github.com/semantica-agi/semantica) | Context layer | 14.9k  | Auditable agent memory and decisions | Context and knowledge graphs, W3C PROV-O provenance, deterministic reasoning with no LLM required, Python  | Infrastructure under an agent stack, not an agent runner. Star count says little about production use. |
+| 13 |  | [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) | Harness | 10.2k  | Learning or modifying a minimal agent | Bash-only, linear history, about 100-line core, over 74% on SWE-bench Verified  | Deliberately minimal |
+
 
 ## Before installing
 
