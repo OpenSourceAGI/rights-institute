@@ -268,8 +268,8 @@ export default function PROSPERLicense({ sampleSlug = 'codecraft-studio' }: PROS
           </h1>
         </div>
 
-        {/* Shine Animation Keyframes */}
-        <style jsx>{`
+        {/* Shine Animation Keyframes (plain style — vinext/Vite does not export styled-jsx default) */}
+        <style>{`
           @keyframes shine {
             0% { background-position: -200% 0; }
             100% { background-position: 200% 0; }
