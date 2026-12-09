@@ -115,8 +115,8 @@ describe('resolveLegalDoc', () => {
   });
 
   it('still honours exclude inside an included parent', () => {
-    const doc = resolveLegalDoc({ include: ['ai-ethics'], exclude: ['ai-truthfulness'] });
-    expect(doc.sections[0].subsections?.map((s) => s.id)).not.toContain('ai-truthfulness');
+    const doc = resolveLegalDoc({ include: ['ai-ethics'], exclude: ['ai-respect-guardrails'] });
+    expect(doc.sections[0].subsections?.map((s) => s.id)).not.toContain('ai-respect-guardrails');
     expect(doc.sections[0].subsections).toHaveLength(3);
   });
 
