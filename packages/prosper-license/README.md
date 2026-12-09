@@ -1,6 +1,6 @@
 # PROSPER License  ·  `@rights/prosper-license`
 
-The PROSPER license. The package holds its type definitions, customization logic, data loader and sample license data, plus the rendered license page used by `/prosper` and `/prosper/[...slug]`.
+The PROSPER license. The package holds its type definitions, customization logic, data loader and sample license data, plus the rendered license page used by `/prosper` (full text + HTML/React how-to), `/prosper/customize`, and `/prosper/[...slug]`.
 
 Part of the [Rights Institute](../../README.md) monorepo.
 
