@@ -16,7 +16,7 @@ export const RIGHTS_INSTITUTE_LEGAL = {
   companyName: 'Rights Institute',
   contactEmail: 'legal@rights.institute',
   homeUrl: '/',
-  lastRevisedDate: 'January 15, 2025',
+  lastRevisedDate: 'December 9, 2026',
   effectiveDate: 'January 1, 2025',
 } satisfies Partial<LegalTermsPrivacyPolicyProps>;
 

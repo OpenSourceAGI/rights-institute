@@ -65,7 +65,7 @@ export const SUMMARY_SECTIONS: Section[] = [
     blocks: [
       {
         type: 'p',
-        text: 'Artificial intelligence and large language models are frontier technologies that are still improving in accuracy, reliability and safety. Outputs may look authoritative and still be wrong — confirm anything you intend to rely on.',
+        text: 'We aim to maximize your control over how you use our Services while requiring lawful, responsible, and safe use. By using the Services, you agree to this Acceptable Use Policy — violations may lead to suspension or termination. Outputs may look authoritative and still be wrong; confirm anything you intend to rely on.',
       },
       {
         type: 'cards',
@@ -81,29 +81,29 @@ export const SUMMARY_SECTIONS: Section[] = [
             ],
           },
           {
-            title: 'Respect Privacy',
-            icon: 'Lock',
+            title: 'Comply with the Law',
+            icon: 'Scale',
             items: [
-              'No personal data processing that breaks applicable law',
-              'No biometric identification, including facial recognition',
-              'No spyware, surveillance, or unauthorized monitoring',
+              'No jailbreaks, malware, scraping, or watermark stripping',
+              'No child exploitation, privacy or publicity abuses',
+              'No high-stakes automated decisions or undisclosed AI',
             ],
           },
           {
-            title: 'Protect Safety & Rights',
+            title: 'Do Not Harm People or Property',
             icon: 'Shield',
             items: [
-              'No unreviewed legal, medical, or financial advice',
-              'No high-stakes automated decisions about people',
-              'No gambling, payday lending, or political campaigning',
+              'No critical harm to human life or weapons of mass destruction',
+              'No disinformation, impersonation, or academic dishonesty',
+              'No unauthorized actions on behalf of others',
             ],
           },
           {
-            title: 'Be Truthful',
+            title: 'Respect Guardrails',
             icon: 'Eye',
             items: [
-              'No disinformation or false online engagement',
-              'No impersonation without consent or legal right',
+              'Do not circumvent safeguards without written consent',
+              'Official Red Team testing only with our authorization',
               'Disclose to people when they are talking to AI',
             ],
           },
