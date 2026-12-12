@@ -52,6 +52,20 @@ export const FULL_SECTIONS: Section[] = [
     accent: 'purple',
     part: 'ai',
     documents: ['terms'],
+    blocks: [
+      {
+        type: 'p',
+        text: 'This Artificial Intelligence Ethical Use Policy (our Acceptable Use Policy) applies to anyone using our Services, including consumers, developers, and businesses. We aim to maximize your control over how you use our Services while also ensuring that you do so in a way that is compliant with the law, responsible, and safe. Our policies will evolve over time as our Services and user base change, as well as based on what we learn over time.',
+      },
+      {
+        type: 'p',
+        text: 'By using our Services, you agree to comply with this policy. Violating it could result in action against your account, up to suspension or termination. Capitalized terms used and not defined here are defined in these Terms.',
+      },
+      {
+        type: 'p',
+        text: 'You are free to use our Services so long as you use them to act safely and responsibly, comply with the law, not harm people, and respect our guardrails:',
+      },
+    ],
     subsections: [
       {
         id: 'ai-trust-but-verify',
@@ -61,7 +75,7 @@ export const FULL_SECTIONS: Section[] = [
         blocks: [
           {
             type: 'ol',
-            lead: 'Artificial intelligence and large language models (LLMs) are frontier technologies that are still improving in accuracy, reliability and safety. When you use our Services, you acknowledge and agree:',
+            lead: 'Artificial intelligence and large language models (LLMs) are frontier technologies that are still improving in accuracy, reliability, and safety. When you use our Services, you acknowledge and agree:',
             items: [
               'Outputs may not always be accurate and may contain material inaccuracies even if they appear accurate because of their level of detail or specificity.',
               'You should not rely on any Outputs without independently confirming their accuracy.',
@@ -71,56 +85,102 @@ export const FULL_SECTIONS: Section[] = [
         ],
       },
       {
-        id: 'ai-privacy-protection',
-        title: 'Privacy Protection',
-        icon: 'Lock',
+        id: 'ai-comply-with-law',
+        title: 'Comply with the Law',
+        icon: 'Scale',
         part: 'ai',
         blocks: [
           {
-            type: 'ol',
-            lead: "Don't compromise the privacy of others, including:",
+            type: 'ul',
+            lead: "For example, don't use our Services or Outputs to promote or engage in illegal, harmful, or abusive activities, including:",
             items: [
-              'Collecting, processing, disclosing, inferring or generating personal data without complying with applicable legal requirements',
-              'Using biometric systems for identification or assessment, including facial recognition',
-              'Facilitating spyware, communications surveillance, or unauthorized monitoring of individuals',
+              {
+                text: 'Detrimentally impacting the Services, including by:',
+                items: [
+                  'Modifying, copying, translating, leasing, selling, reselling, distributing, distilling, manipulating, using bots to access, reverse engineering, decompiling, disassembling, or otherwise seeking to obtain the source code of our Services, including our systems, models, or algorithms (except to the extent this restriction is prohibited by applicable law)',
+                  'Jailbreaking, adversarial prompting, or prompt injection',
+                  'Introducing viruses or malware, spamming or DDoSing Services, or bypassing our systems or protective measures',
+                  'Stripping, altering, or circumventing embedded provenance metadata or watermarks',
+                  'Scraping, harvesting, or reselling any Input, Prompt, or Output, or distilling model data or Outputs',
+                  'Disrupting, interfering with, or gaining unauthorized access to the Services or their safety systems, including circumventing rate limits, restrictions, protective measures, or safety mitigations',
+                ],
+              },
+              {
+                text: 'Causing harm or engaging in abusive activity, including by:',
+                items: [
+                  "Critically harming or promoting critically harming human life (yours or anyone else's), including pro-terrorist activities",
+                  'Engaging in animal cruelty',
+                  'Violating copyright, trademark, or other intellectual property law',
+                  {
+                    text: "Using the Services in a way that infringes, misappropriates, or violates a person's privacy or their right to publicity, including by:",
+                    items: [
+                      'Collecting, processing, disclosing, inferring, or generating personal data without complying with applicable legal requirements',
+                      'Using biometric systems for identification or assessment, including facial recognition',
+                      'Facilitating spyware, communications surveillance, or unauthorized monitoring of individuals',
+                      "Undressing or nudifying real persons, or otherwise altering a real person's image or likeness to depict them in an intimate or sexual context",
+                      'Deceptively impersonating a real person',
+                      'Depicting likenesses of persons in a pornographic manner',
+                      'Depicting a person in a defamatory manner or portraying them in a false light',
+                    ],
+                  },
+                  'Sexualizing or exploiting children',
+                  'Engaging in espionage, hacking, defrauding, defaming, scamming, or spamming',
+                  'Engaging in stalking, doxing, or phishing',
+                  'Engaging in falsifying, forging, fabricating, or materially misrepresenting documents, records, identities, credentials, signatures, endorsements, evidence, or other information',
+                  'Providing services that encourage others to violate these Terms, including by operating websites offering violative Outputs from our Services in exchange for payment',
+                ],
+              },
+              {
+                text: 'Not complying with laws or regulations, including by:',
+                items: [
+                  'Taking unauthorized actions on behalf of others',
+                  'Operating in a regulated industry without complying with those regulations',
+                  'Attempting to generate, access, distribute, or make available content that is illegal or prohibited under the applicable law in the relevant jurisdiction',
+                  'Violating any laws relating to exporting data or software',
+                  "Making high-stakes automated decisions that affect a person's safety, legal or material rights, or well-being (such as making financial credit, educational, employment, housing, insurance, legal, medical, or other important decisions about or for them)",
+                  'Providing tailored legal, medical/health, or financial advice without review by a qualified professional and disclosure of the use of AI assistance and its potential limitations',
+                  'Facilitating real money gambling or payday lending',
+                  'Engaging in political campaigning or lobbying, including generating campaign materials personalized to or targeted at specific demographics',
+                  'Deterring people from participation in democratic processes',
+                  'Misleading others or not being transparent regarding your use of AI, including by phishing, creating fake accounts, providing services that appear to be from you when they are in fact from {{appName}}, or providing services that appear to originate from {{appName}} when they do not',
+                  'Accessing the Services through unauthorized automated or non-human means, whether through a bot, script, or otherwise',
+                  "Failing to ensure that automated systems disclose to people that they are interacting with AI, unless it's obvious from the context",
+                ],
+              },
             ],
           },
         ],
       },
       {
-        id: 'ai-safety-rights',
-        title: 'Safety and Rights Protection',
+        id: 'ai-do-not-harm',
+        title: 'Do Not Harm People or Property',
         icon: 'Shield',
         part: 'ai',
         blocks: [
           {
-            type: 'ol',
-            lead: "Don't perform or facilitate activities that may significantly impair the safety, wellbeing, or rights of others, including:",
+            type: 'ul',
+            lead: 'This prohibition includes things like using our Services or Outputs to:',
             items: [
-              'Providing tailored legal, medical/health, or financial advice without review by a qualified professional and disclosure of the use of AI assistance and its potential limitations',
-              "Making high-stakes automated decisions in domains that affect an individual's safety, rights or well-being",
-              'Facilitating real money gambling or payday lending',
-              'Engaging in political campaigning or lobbying, including generating campaign materials personalized to or targeted at specific demographics',
-              'Deterring people from participation in democratic processes',
+              "Critically harm or promote critically harming human life (yours or anyone else's)",
+              'Take unauthorized actions on behalf of others',
+              'Develop bioweapons, chemical weapons, or weapons of mass destruction',
+              'Destroy property',
+              'Generate or promote disinformation, misinformation, or false online engagement',
+              'Impersonate another individual or organization without consent or legal right',
+              'Engage in or promote academic dishonesty',
             ],
           },
         ],
       },
       {
-        id: 'ai-truthfulness',
-        title: 'Truthfulness and Transparency',
+        id: 'ai-respect-guardrails',
+        title: "Respect Guardrails and Don't Mislead",
         icon: 'Eye',
         part: 'ai',
         blocks: [
           {
-            type: 'ol',
-            lead: "Don't misuse our platform to cause harm by intentionally deceiving or misleading others, including:",
-            items: [
-              'Generating or promoting disinformation, misinformation, or false online engagement',
-              'Impersonating another individual or organization without consent or legal right',
-              'Engaging in or promoting academic dishonesty',
-              "Failing to ensure that automated systems disclose to people that they are interacting with AI, unless it's obvious from the context",
-            ],
+            type: 'p',
+            text: "Don't circumvent safeguards unless you are part of an official Red Team or otherwise have our official written consent.",
           },
         ],
       },

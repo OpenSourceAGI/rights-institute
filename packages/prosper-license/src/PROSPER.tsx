@@ -42,6 +42,7 @@ import {
 } from 'lucide-react';
 
 const sections = [
+  { id: 'how-to-use', title: 'How to Use', icon: Code },
   { id: 'terms', title: 'License Terms', icon: FileText },
   { id: 'preamble', title: 'Preamble', icon: BookOpen },
   { id: 'dual-licensing', title: 'Dual Licensing Structure', icon: Scale },
@@ -50,6 +51,22 @@ const sections = [
   { id: 'patent', title: 'Patent Protection', icon: Shield },
   { id: 'understanding', title: 'Understanding PROSPER', icon: BookOpen },
 ];
+
+const HTML_USAGE = `<!-- Link to the canonical license -->
+<a href="https://rights.institute/prosper">PROSPER License</a>
+
+<!-- Or embed the static HTML template -->
+<iframe
+  src="https://rights.institute/templates/prosper.html"
+  title="PROSPER License"
+  style="width:100%;min-height:80vh;border:0;"
+></iframe>`;
+
+const REACT_USAGE = `import PROSPERLicense from '@rights/prosper-license/PROSPER';
+
+export default function LicensePage() {
+  return <PROSPERLicense sampleSlug="codecraft-studio" />;
+}`;
 
 // Role icons mapping
 const roleIcons = {
@@ -68,9 +85,10 @@ interface PROSPERLicenseProps {
 }
 
 export default function PROSPERLicense({ sampleSlug = 'codecraft-studio' }: PROSPERLicenseProps) {
-  const [activeSection, setActiveSection] = useState('terms');
+  const [activeSection, setActiveSection] = useState('how-to-use');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [copyrightCopied, setCopyrightCopied] = useState(false);
+  const [usageCopied, setUsageCopied] = useState<'html' | 'react' | null>(null);
   const [selectedEntity, setSelectedEntity] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [projectToken, setProjectToken] = useState(null);
@@ -176,6 +194,16 @@ export default function PROSPERLicense({ sampleSlug = 'codecraft-studio' }: PROS
     }
   };
 
+  const copyUsageSnippet = async (kind: 'html' | 'react', text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setUsageCopied(kind);
+      setTimeout(() => setUsageCopied(null), 2000);
+    } catch (err) {
+      console.error('Failed to copy usage snippet: ', err);
+    }
+  };
+
   const scrollToSection = (sectionId: string) => {
     setActiveSection(sectionId);
     const element = document.getElementById(sectionId);
@@ -188,10 +216,10 @@ export default function PROSPERLicense({ sampleSlug = 'codecraft-studio' }: PROS
   // Handle scroll to update active section
   useEffect(() => {
     const handleScroll = () => {
-      const sections = document.querySelectorAll('section[id]');
-      let currentSection = 'terms';
+      const sectionNodes = document.querySelectorAll('section[id]');
+      let currentSection = 'how-to-use';
 
-      sections.forEach((section) => {
+      sectionNodes.forEach((section) => {
         const rect = section.getBoundingClientRect();
         if (rect.top <= 100 && rect.bottom >= 100) {
           currentSection = section.id;
@@ -240,8 +268,8 @@ export default function PROSPERLicense({ sampleSlug = 'codecraft-studio' }: PROS
           </h1>
         </div>
 
-        {/* Shine Animation Keyframes */}
-        <style jsx>{`
+        {/* Shine Animation Keyframes (plain style — vinext/Vite does not export styled-jsx default) */}
+        <style>{`
           @keyframes shine {
             0% { background-position: -200% 0; }
             100% { background-position: 200% 0; }
@@ -411,6 +439,97 @@ export default function PROSPERLicense({ sampleSlug = 'codecraft-studio' }: PROS
                       Creative Commons
                     </Badge>
                   </div>
+                  {/* How to Use — HTML + React embed guidance */}
+                  <section id="how-to-use" className="mb-12">
+                    <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center drop-shadow-md">
+                      <Code className="h-6 w-6 mr-3 text-amber-600" />
+                      How to Use
+                    </h2>
+                    <p className="text-gray-700 leading-relaxed mb-6">
+                      Adopt PROSPER by linking to this page, embedding the static HTML template, or rendering the React license page from{' '}
+                      <code className="text-sm bg-white/80 border border-amber-200 rounded px-1.5 py-0.5">@rights/prosper-license</code>.
+                      Customize filled samples at{' '}
+                      <a href="/prosper/customize" className="text-indigo-600 hover:underline">
+                        /prosper/customize
+                      </a>
+                      .
+                    </p>
+                    <div className="grid gap-6 lg:grid-cols-2">
+                      <Card className="bg-gradient-to-br from-amber-50 to-orange-50 border-amber-200 shadow-lg">
+                        <CardContent className="p-6 space-y-4">
+                          <div className="flex items-center justify-between gap-3">
+                            <h3 className="text-lg font-semibold text-gray-900 flex items-center">
+                              <Globe className="h-5 w-5 mr-2 text-amber-600" />
+                              HTML
+                            </h3>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              className="hover:bg-amber-100"
+                              onClick={() => copyUsageSnippet('html', HTML_USAGE)}
+                            >
+                              {usageCopied === 'html' ? (
+                                <Check className="h-4 w-4 mr-1 text-emerald-600" />
+                              ) : (
+                                <Copy className="h-4 w-4 mr-1" />
+                              )}
+                              {usageCopied === 'html' ? 'Copied' : 'Copy'}
+                            </Button>
+                          </div>
+                          <p className="text-sm text-gray-700">
+                            Link to{' '}
+                            <a href="https://rights.institute/prosper" className="text-indigo-600 hover:underline">
+                              rights.institute/prosper
+                            </a>{' '}
+                            or embed the ready-made template at{' '}
+                            <a href="/templates/prosper.html" className="text-indigo-600 hover:underline">
+                              /templates/prosper.html
+                            </a>
+                            .
+                          </p>
+                          <pre className="overflow-x-auto rounded-lg border border-amber-200 bg-white/80 p-3 text-xs text-gray-800 leading-relaxed">
+                            <code>{HTML_USAGE}</code>
+                          </pre>
+                        </CardContent>
+                      </Card>
+                      <Card className="bg-gradient-to-br from-sky-50 to-indigo-50 border-sky-200 shadow-lg">
+                        <CardContent className="p-6 space-y-4">
+                          <div className="flex items-center justify-between gap-3">
+                            <h3 className="text-lg font-semibold text-gray-900 flex items-center">
+                              <FileCode className="h-5 w-5 mr-2 text-sky-600" />
+                              React
+                            </h3>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              className="hover:bg-sky-100"
+                              onClick={() => copyUsageSnippet('react', REACT_USAGE)}
+                            >
+                              {usageCopied === 'react' ? (
+                                <Check className="h-4 w-4 mr-1 text-emerald-600" />
+                              ) : (
+                                <Copy className="h-4 w-4 mr-1" />
+                              )}
+                              {usageCopied === 'react' ? 'Copied' : 'Copy'}
+                            </Button>
+                          </div>
+                          <p className="text-sm text-gray-700">
+                            Add{' '}
+                            <code className="text-xs bg-white/80 border border-sky-200 rounded px-1 py-0.5">
+                              &quot;@rights/prosper-license&quot;: &quot;workspace:*&quot;
+                            </code>{' '}
+                            then render the same page component this route uses.
+                          </p>
+                          <pre className="overflow-x-auto rounded-lg border border-sky-200 bg-white/80 p-3 text-xs text-gray-800 leading-relaxed">
+                            <code>{REACT_USAGE}</code>
+                          </pre>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </section>
+
                   {/* License Terms */}
                   <section id="terms" className="mb-12">
                     <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center drop-shadow-md">
@@ -986,13 +1105,23 @@ export default function PROSPERLicense({ sampleSlug = 'codecraft-studio' }: PROS
                           This license is available in multiple formats for different use cases:
                         </p>
                         <div className="flex flex-wrap gap-3">
-                          <Button variant="outline" className="flex items-center space-x-2 hover:bg-slate-100">
-                            <FileText className="h-4 w-4" />
-                            <span>Markdown</span>
+                          <Button asChild variant="outline" className="flex items-center space-x-2 hover:bg-slate-100">
+                            <a href="/templates/prosper.html">
+                              <Globe className="h-4 w-4" />
+                              <span>HTML template</span>
+                            </a>
                           </Button>
-                          <Button variant="outline" className="flex items-center space-x-2 hover:bg-slate-100">
-                            <FileText className="h-4 w-4" />
-                            <span>PDF</span>
+                          <Button asChild variant="outline" className="flex items-center space-x-2 hover:bg-slate-100">
+                            <a href="/prosper#how-to-use">
+                              <FileCode className="h-4 w-4" />
+                              <span>React page</span>
+                            </a>
+                          </Button>
+                          <Button asChild variant="outline" className="flex items-center space-x-2 hover:bg-slate-100">
+                            <a href="/prosper/customize">
+                              <Palette className="h-4 w-4" />
+                              <span>Customize</span>
+                            </a>
                           </Button>
                         </div>
                       </CardContent>
