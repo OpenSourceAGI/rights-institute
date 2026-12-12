@@ -11,6 +11,7 @@
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES, isImageOptimizationPath } from "vinext/server/image-optimization";
 import type { ImageConfig } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
+import { lowercasePathRedirect } from "./lowercase-path-redirect";
 
 interface Env {
   ASSETS: Fetcher;
@@ -30,6 +31,11 @@ interface ExecutionContext {
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const caseRedirect = lowercasePathRedirect(request);
+    if (caseRedirect) {
+      return caseRedirect;
+    }
+
     const url = new URL(request.url);
 
     if (isImageOptimizationPath(url.pathname)) {
