@@ -36,4 +36,8 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: OpenSourceAGI/rights-institute
+          # Explicit globs so apps/* and packages/* reports are both uploaded
+          # when a workspace member writes coverage/lcov.info (rights-web today;
+          # any future app or package with test:coverage the same way).
+          files: apps/*/coverage/lcov.info,packages/*/coverage/lcov.info
           fail_ci_if_error: false

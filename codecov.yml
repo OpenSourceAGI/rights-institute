@@ -1,9 +1,10 @@
 # Codecov configuration — https://docs.codecov.com/docs/codecov-yaml
 #
 # Coverage is produced by `pnpm run test:coverage` (Vitest, v8 provider) and
-# uploaded by `.github/workflows/ci.yml`. The `include`/`exclude` set that
-# decides which files are measured lives in `apps/rights-web/vitest.config.ts`; this file only
-# decides how Codecov reports on them.
+# uploaded by `.github/workflows/ci.yml` from both `apps/*/coverage/lcov.info`
+# and `packages/*/coverage/lcov.info`. The `include`/`exclude` set that decides
+# which files are measured lives in `apps/rights-web/vitest.config.ts`; this
+# file only decides how Codecov reports on them.
 
 codecov:
   require_ci_to_pass: true
@@ -25,14 +26,17 @@ coverage:
         threshold: 5%
         informational: true
 
-# One flag per feature module, so the Codecov UI can show which one a change
-# actually moved the needle in. Kept in sync with `packages/*`,
-# `apps/rights-web/components/*` and `apps/rights-web/lib/*`.
+# One flag per feature module / app, so the Codecov UI can show which one a
+# change actually moved the needle in. Kept in sync with `packages/*`,
+# `apps/rights-web` (app, components, lib, worker), and WORKSPACE_PACKAGES.
 flag_management:
   default_rules:
     carryforward: true
 
 flags:
+  rights-web:
+    paths:
+      - apps/rights-web
   animations:
     paths:
       - apps/rights-web/components/animations
@@ -87,10 +91,13 @@ flags:
   lib:
     paths:
       - apps/rights-web/lib
+  worker:
+    paths:
+      - apps/rights-web/worker
 
 # Components mirror the flags above so the "components" section of the PR
-# comment (below) has something to render, and so each package gets its own
-# informational status check independent of the project-wide one.
+# comment (below) has something to render, and so each package/app area gets
+# its own informational status check independent of the project-wide one.
 component_management:
   default_rules:
     statuses:
@@ -99,6 +106,9 @@ component_management:
         threshold: 2%
         informational: true
   individual_components:
+    - component_id: rights-web
+      paths:
+        - apps/rights-web
     - component_id: animations
       paths:
         - apps/rights-web/components/animations
@@ -153,6 +163,9 @@ component_management:
     - component_id: lib
       paths:
         - apps/rights-web/lib
+    - component_id: worker
+      paths:
+        - apps/rights-web/worker
 
 comment:
   layout: "header, diff, flags, components, files, footer"
@@ -160,7 +173,7 @@ comment:
   require_changes: false
 
 # Mirrors apps/rights-web/vitest.config.ts's coverage.exclude, so the two do not disagree about
-# what counts. Route shells and the re-export barrels carry no logic to cover.
+# what counts. Route shells, the vinext Worker entry, and re-export barrels carry no logic to cover.
 ignore:
   - "**/*.test.{ts,tsx}"
   - "**/*.d.ts"
@@ -169,6 +182,7 @@ ignore:
   - "apps/rights-web/app/**/layout.tsx"
   - "apps/rights-web/app/error.tsx"
   - "apps/rights-web/app/not-found.tsx"
+  - "apps/rights-web/worker/index.ts"
   - "apps/rights-web/components/*/index.ts"
   - "apps/rights-web/lib/*/index.ts"
   - "packages/*/src/index.ts"

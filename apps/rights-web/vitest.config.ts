@@ -32,10 +32,14 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'lcov', 'html'],
       reportsDirectory: resolve(__dirname, './coverage'),
+      // App source under apps/rights-web (lib/app/components/worker) plus every
+      // workspace package listed in WORKSPACE_PACKAGES — same monorepo surface
+      // Codecov flags in codecov.yml.
       include: [
         app('lib/**/*.{ts,tsx}'),
         app('app/**/*.{ts,tsx}'),
         app('components/**/*.{ts,tsx}'),
+        app('worker/**/*.{ts,tsx}'),
         ...packages('**/*.{ts,tsx}'),
       ],
       exclude: [
@@ -45,6 +49,8 @@ export default defineConfig({
         app('app/**/layout.tsx'),
         app('app/error.tsx'),
         app('app/not-found.tsx'),
+        // vinext Worker entry shell — no app logic; redirect lives beside it.
+        app('worker/index.ts'),
         app('components/ui/**'),
         app('components/*/index.ts'),
         app('lib/*/index.ts'),
