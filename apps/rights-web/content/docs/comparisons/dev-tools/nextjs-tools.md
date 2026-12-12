@@ -215,7 +215,7 @@ Open source alternative to Thinkific and Teachable for creating online courses.
 
 ### Bundle Optimization
 - **[babel-plugin-transform-react-remove-prop-types](https://github.com/oliviertassinari/babel-plugin-transform-react-remove-prop-types)** - Remove unnecessary React propTypes
-- **[Next Bundle Analyzer](https://www.npmjs.com/package/@next/bundle-analyzer)** - Analyze your Next.js bundle
+- **[Next Bundle Analyzer](https://www.npmx.dev/package/@next/bundle-analyzer)** - Analyze your Next.js bundle
 
 ## 🔧 Development Tools & DevOps
 

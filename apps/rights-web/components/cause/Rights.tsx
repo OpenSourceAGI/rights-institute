@@ -132,31 +132,31 @@ const Rights: React.FC = () => {
       id: 1,
       title: "Trust, But Verify Outputs",
       description:
-        "Artificial intelligence and large language models (LLMs) are frontier technologies that are still improving in accuracy, reliability and safety. When you use our Services, you acknowledge and agree: Outputs may not always be accurate and may contain material inaccuracies even if they appear accurate because of their level of detail or specificity. You should not rely on any Outputs without independently confirming their accuracy. The Services and any Outputs may not reflect correct, current, or complete information.",
+        "Artificial intelligence and large language models (LLMs) are frontier technologies that are still improving in accuracy, reliability, and safety. When you use our Services, you acknowledge and agree: Outputs may not always be accurate and may contain material inaccuracies even if they appear accurate because of their level of detail or specificity. You should not rely on any Outputs without independently confirming their accuracy. The Services and any Outputs may not reflect correct, current, or complete information.",
       icon: Shield,
       color: "from-amber-500 to-yellow-500",
     },
     {
       id: 2,
-      title: "Privacy Protection",
+      title: "Comply with the Law",
       description:
-        "Don't compromise the privacy of others, including: Collecting, processing, disclosing, inferring or generating personal data without complying with applicable legal requirements. Using biometric systems for identification or assessment, including facial recognition. Facilitating spyware, communications surveillance, or unauthorized monitoring of individuals.",
-      icon: Lock,
+        "Don't use our Services or Outputs for illegal, harmful, or abusive activities. That includes service abuse (jailbreaks, malware, stripping provenance or watermarks, scraping), privacy and publicity abuses, child exploitation, fraud, stalking, high-stakes automated decisions about people, unreviewed legal/medical/financial advice, gambling or payday lending, political campaigning, and failing to disclose AI use when people interact with automated systems.",
+      icon: Scale,
       color: "from-indigo-500 to-purple-500",
     },
     {
       id: 3,
-      title: "Safety and Rights Protection",
+      title: "Do Not Harm People or Property",
       description:
-        "Don't perform or facilitate activities that may significantly impair the safety, wellbeing, or rights of others, including: Providing tailored legal, medical/health, or financial advice without review by a qualified professional and disclosure of the use of AI assistance and its potential limitations. Making high-stakes automated decisions in domains that affect an individual's safety, rights or well-being. Facilitating real money gambling or payday lending. Engaging in political campaigning or lobbying, including generating campaign materials personalized to or targeted at specific demographics. Deterring people from participation in democratic processes.",
-      icon: Scale,
+        "Don't use our Services or Outputs to critically harm human life, take unauthorized actions on behalf of others, develop bioweapons, chemical weapons, or weapons of mass destruction, destroy property, generate or promote disinformation, impersonate others without consent or legal right, or engage in academic dishonesty.",
+      icon: Lock,
       color: "from-red-500 to-pink-500",
     },
     {
       id: 4,
-      title: "Truthfulness and Transparency",
+      title: "Respect Guardrails and Don't Mislead",
       description:
-        "Don't misuse our platform to cause harm by intentionally deceiving or misleading others, including: Generating or promoting disinformation, misinformation, or false online engagement. Impersonating another individual or organization without consent or legal right. Engaging in or promoting academic dishonesty. Failing to ensure that automated systems disclose to people that they are interacting with AI, unless it's obvious from the context.",
+        "Don't circumvent safeguards unless you are part of an official Red Team or otherwise have our official written consent. Be transparent about AI use, and do not mislead others about who or what they are interacting with.",
       icon: MessageCircle,
       color: "from-green-500 to-emerald-500",
     },
@@ -190,10 +190,10 @@ const Rights: React.FC = () => {
             </div>
 
             <p className="text-slate-300 text-lg max-w-3xl mx-auto">
-              Ethical policies for the responsible use of artificial
-              intelligence and large language models. These policies complement
-              the fundamental rights and ensure safe, transparent, and
-              trustworthy AI interactions.
+              We aim to maximize your control over how you use our Services
+              while ensuring lawful, responsible, and safe use. By using the
+              Services you agree to this Acceptable Use Policy — violations may
+              lead to suspension or termination.
             </p>
           </div>
 
