@@ -131,6 +131,9 @@ const EmploymentAgreementEditor = () => {
     dispute_resolution_method: 'rapid-ruling',
     rapid_ruling_company_email: '',
     rapid_ruling_employee_email: '',
+    peoples_court_procedure: 'Choose when filed',
+    peoples_court_client_email: '',
+    peoples_court_employee_email: '',
     court_state: '',
     court_county: '',
     
@@ -598,6 +601,38 @@ const EmploymentAgreementEditor = () => {
                 </CardContent>
               </Card>
 
+              {/* People's Court Arbitration */}
+              <Card className="border-2 bg-slate-900 text-slate-100 hover:border-cyan-300 transition-colors">
+                <CardContent className="p-4">
+                  <div className="flex items-start space-x-3">
+                    <RadioGroupItem value="peoples-court" id="peoples-court" className="mt-1" />
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Label htmlFor="peoples-court" className="text-base font-medium cursor-pointer text-slate-100">
+                          People&apos;s Court Arbitration
+                        </Label>
+                        <Badge variant="outline" className="text-xs bg-cyan-900/20 text-cyan-200">AI-native</Badge>
+                      </div>
+                      <p className="text-sm text-slate-200 mb-2">
+                        100% online, AI-native arbitration. Both parties submit their claims and evidence
+                        online, and an AI tribunal or AI-assisted human arbitrator issues a reasoned written
+                        decision.
+                      </p>
+                      <div className="flex items-center gap-4 text-xs text-slate-300">
+                        <div className="flex items-center gap-1">
+                          <Clock className="w-3 h-3" />
+                          <span>1-4 weeks</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <DollarSign className="w-3 h-3" />
+                          <span>From $1.67</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
               {/* ADR Options */}
               <Card className="border-2 bg-slate-900 text-slate-100 hover:border-green-300 transition-colors">
                 <CardContent className="p-4">
@@ -673,6 +708,33 @@ const EmploymentAgreementEditor = () => {
             </div>
             <div className="mt-3 text-sm text-purple-100">
               <strong>Includes:</strong> 100% online arbitration, 21-30 day resolution, transparent cost structure ($275-$1,200 filing fees)
+            </div>
+          </div>
+        ),
+
+        // People's Court Configuration
+        shouldShowField({ dispute_resolution_method: 'peoples-court' }) && (
+          <div key="peoples-court-config" className="bg-cyan-950/80 p-4 rounded-lg border border-cyan-700">
+            <h4 className="font-semibold text-cyan-100 mb-3">People&apos;s Court Configuration</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {renderSelect('peoples_court_procedure', 'Procedure', [
+                'AI-only',
+                'AI-assisted human',
+                'Choose when filed',
+              ])}
+              {renderInput('peoples_court_client_email', 'Client Email for Service', 'email')}
+              {renderInput('peoples_court_employee_email', 'Employee Email for Service', 'email')}
+            </div>
+            <div className="mt-3 text-sm text-cyan-100">
+              <strong>Includes:</strong> AI-native online arbitration, decisions within 28 days, from $1.67.{' '}
+              <a
+                href="https://peoplescourt.ai/intake"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                File at peoplescourt.ai/intake
+              </a>
             </div>
           </div>
         ),
