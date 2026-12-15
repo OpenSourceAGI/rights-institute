@@ -1,3 +1,9 @@
+# Dispute resolution reference
+
+The contract builder supports five forums: **People’s Court**, **Rapid Ruling**, **ADR**, **custom arbitration**, and **traditional court**. See the site comparison at `/docs/pages/dispute-resolution` and People’s Court intake at https://peoplescourt.ai/intake.
+
+---
+
 # **Concise Arbitration Clause for W-9 and Employee Dispute Resolution Using Rapid Ruling**
 
 **"Any dispute, controversy or claim arising out of or relating to this agreement, the employment relationship, compensation, or the breach, termination or invalidity thereof, including but not limited to claims involving employment status, wages, harassment, discrimination, wrongful termination, or breach of contract, shall be settled by arbitration administered by Mediation and Civil Arbitration, Inc. d/b/a RapidRuling (www.rapidruling.com) in accordance with its Commercial Arbitration Rules. The place of arbitration shall be Dallas, Texas and any hearing shall be held via video or telephone conference. The parties consent to electronic service of process to [COMPANY EMAIL ADDRESS] and [WORKER/EMPLOYEE EMAIL ADDRESS], and all service may come from efile@rapidruling.com. Judgment on the award rendered by the arbitrator(s) may be entered in any court having jurisdiction thereof."**[1]

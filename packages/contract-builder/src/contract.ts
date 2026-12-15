@@ -1,3 +1,19 @@
+/** Dispute forum selected in the contract builder. */
+export type DisputeResolutionMethod =
+  | "court"
+  | "arbitration"
+  | "custom-arbitration"
+  | "mediation"
+  | "mediation-arbitration"
+  | "rapid-ruling"
+  | "peoples-court";
+
+/** People's Court procedure tier chosen in the contract. */
+export type PeoplesCourtProcedure =
+  | "ai-only"
+  | "ai-assisted-human"
+  | "choose-when-filed";
+
 export interface ContractData {
   clientName: string;
   clientAddress: string;
@@ -16,7 +32,7 @@ export interface ContractData {
   termEndDate: string;
   terminationType: "reasonable-cause" | "no-cause" | "mutual";
   terminationNotice: string;
-  disputeResolution: "court" | "arbitration" | "mediation" | "rapid-ruling";
+  disputeResolution: DisputeResolutionMethod;
   confidentialityOther: string;
   allowAssignment: boolean;
   clientSignature?: string | null;
@@ -60,10 +76,16 @@ export interface ContractData {
   
   // Dispute Resolution Fields
   rapidRulingCompanyEmail?: string;
+  rapidRulingWorkerEmail?: string;
   rapidRulingCoFounderEmail?: string;
+  peoplesCourtProcedure?: PeoplesCourtProcedure;
+  peoplesCourtClientEmail?: string;
+  peoplesCourtContractorEmail?: string;
   arbitrationState?: string;
   arbitrationCounty?: string;
+  arbitrationRules?: string;
   courtCounty?: string;
+  additionalDisputeTerms?: string;
   
   // Existing Employee Fields
   employeeType?: "full-time" | "part-time" | "temporary";

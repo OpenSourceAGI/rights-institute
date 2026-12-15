@@ -342,6 +342,18 @@ const CoFoundersForm: React.FC<CoFoundersFormProps> = ({ contractData, updateCon
                 <input
                   type="radio"
                   name="cofounder_dispute_method"
+                  value="peoples-court"
+                  checked={contractData.disputeResolution === 'peoples-court'}
+                  onChange={(e) => updateContractData('disputeResolution', e.target.value)}
+                  className="mr-2"
+                />
+                <span className="text-slate-200">People&apos;s Court Arbitration</span>
+                <span className="text-slate-400 text-sm ml-2">(1-4 weeks, from $1.67)</span>
+              </label>
+              <label className="flex items-center">
+                <input
+                  type="radio"
+                  name="cofounder_dispute_method"
                   value="mediation"
                   checked={contractData.disputeResolution === 'mediation'}
                   onChange={(e) => updateContractData('disputeResolution', e.target.value)}
@@ -403,6 +415,58 @@ const CoFoundersForm: React.FC<CoFoundersFormProps> = ({ contractData, updateCon
               </div>
               <div className="mt-3 text-sm text-purple-300">
                 <strong>Includes:</strong> 100% online arbitration, 21-30 day resolution, transparent cost structure
+              </div>
+            </div>
+          )}
+
+          {/* People's Court Configuration */}
+          {contractData.disputeResolution === 'peoples-court' && (
+            <div className="bg-cyan-500/10 border border-cyan-500/20 p-4 rounded-lg">
+              <h4 className="text-cyan-300 font-semibold mb-3">People&apos;s Court Configuration</h4>
+              <div className="space-y-3">
+                <div className="space-y-1">
+                  <Label className="text-slate-300 text-sm">Procedure</Label>
+                  <select
+                    value={contractData.peoplesCourtProcedure || 'choose-when-filed'}
+                    onChange={(e) => updateContractData('peoplesCourtProcedure', e.target.value)}
+                    className="w-full bg-slate-700 border border-slate-600 text-slate-100 rounded-md px-3 py-2"
+                  >
+                    <option value="ai-only">AI-only</option>
+                    <option value="ai-assisted-human">AI-assisted human</option>
+                    <option value="choose-when-filed">Choose when filed</option>
+                  </select>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <Label className="text-slate-300 text-sm">Client Email for Service</Label>
+                    <Input
+                      value={contractData.peoplesCourtClientEmail || ''}
+                      onChange={(e) => updateContractData('peoplesCourtClientEmail', e.target.value)}
+                      placeholder="client@example.com"
+                      className="bg-slate-700 border-slate-600 text-slate-100"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-slate-300 text-sm">Co-Founder Email for Service</Label>
+                    <Input
+                      value={contractData.peoplesCourtContractorEmail || ''}
+                      onChange={(e) => updateContractData('peoplesCourtContractorEmail', e.target.value)}
+                      placeholder="cofounder@example.com"
+                      className="bg-slate-700 border-slate-600 text-slate-100"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="mt-3 text-sm text-cyan-300">
+                <strong>Includes:</strong> AI-native online arbitration, decisions within 28 days, from $1.67.{' '}
+                <a
+                  href="https://peoplescourt.ai/intake"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  File at peoplescourt.ai/intake
+                </a>
               </div>
             </div>
           )}

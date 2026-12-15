@@ -1,11 +1,122 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ContractData } from "./contract";
+import { getDisputeMethod } from "./DisputeResolutionForm";
 import { Download, Edit } from "lucide-react";
 
 interface ContractPreviewProps {
   contractData: ContractData;
   onBack: () => void;
+}
+
+function peoplesCourtTierSentence(procedure?: ContractData["peoplesCourtProcedure"]): string {
+  switch (procedure) {
+    case "ai-only":
+      return "the AI-only tier";
+    case "ai-assisted-human":
+      return "the AI-assisted human tier";
+    default:
+      return "choose the tier when a case is filed, with AI-only applying unless all parties then choose AI-assisted human";
+  }
+}
+
+function renderDisputeClause(contractData: ContractData) {
+  const method = getDisputeMethod(contractData.disputeResolution);
+  const companyEmail =
+    contractData.rapidRulingCompanyEmail ||
+    contractData.peoplesCourtClientEmail ||
+    "[COMPANY EMAIL ADDRESS]";
+  const workerEmail =
+    contractData.rapidRulingWorkerEmail ||
+    contractData.rapidRulingCoFounderEmail ||
+    contractData.peoplesCourtContractorEmail ||
+    "[WORKER/EMPLOYEE EMAIL ADDRESS]";
+  const courtState = contractData.governingState || "California";
+  const courtCounty = contractData.courtCounty || "Alameda";
+  const arbState = contractData.arbitrationState || courtState;
+  const arbCounty = contractData.arbitrationCounty || courtCounty;
+
+  switch (method) {
+    case "rapid-ruling":
+      return (
+        <p>
+          Any dispute, controversy or claim arising out of or relating to this agreement, the
+          employment or contractor relationship, compensation, or the breach, termination or
+          invalidity thereof shall be settled by arbitration administered by Mediation and Civil
+          Arbitration, Inc. d/b/a RapidRuling (www.rapidruling.com) in accordance with its Commercial
+          Arbitration Rules. The place of arbitration shall be Dallas, Texas and any hearing shall be
+          held via video or telephone conference. The parties consent to electronic service of process
+          to {companyEmail} and {workerEmail}, and all service may come from efile@rapidruling.com.
+          Judgment on the award rendered by the arbitrator(s) may be entered in any court having
+          jurisdiction thereof.
+        </p>
+      );
+    case "peoples-court":
+      return (
+        <>
+          <p>
+            Any dispute, controversy, or claim arising out of or relating to this agreement, or the
+            breach thereof, shall be resolved by binding arbitration administered by People&apos;s
+            Court (https://peoplescourt.ai), a service of Epistemic Labs Inc., under its Rules of
+            Procedure &amp; Evidence in effect when the case is filed. The juridical seat is Wilmington,
+            Delaware, regardless of any party&apos;s residence or the physical or virtual location of
+            the proceedings. The arbitration agreement and arbitration are governed by the Federal
+            Arbitration Act, 9 U.S.C. §§ 1 et seq.
+          </p>
+          <p className="mt-2">
+            The parties agree to {peoplesCourtTierSentence(contractData.peoplesCourtProcedure)}. In the
+            AI-only tier, an AI Tribunal decides and serves the first-instance Award without human
+            merits review before service, except that a human Arbitrator may decide a question the AI
+            Tribunal cannot. Any human appeal is limited, proceeds on the existing Record, and follows
+            the deferential standards in the Rules.
+          </p>
+          <p className="mt-2">
+            A party may initiate an arbitration at https://peoplescourt.ai/intake. The parties consent
+            to electronic notice in accordance with the Rules, including by email to{" "}
+            {contractData.peoplesCourtClientEmail || "[CLIENT EMAIL]"} and{" "}
+            {contractData.peoplesCourtContractorEmail || "[CONTRACTOR EMAIL]"} and through the
+            People&apos;s Court Case Page where applicable. The Rules are available at
+            https://peoplescourt.ai/rules. The operative Award is final and binding, and judgment may
+            be entered on it in any court having jurisdiction.
+          </p>
+        </>
+      );
+    case "custom-arbitration":
+    case "arbitration":
+      return (
+        <p>
+          If a dispute arises under this Agreement, the parties agree to submit the dispute to binding
+          arbitration in {arbCounty} County, {arbState}
+          {contractData.arbitrationRules
+            ? `, under the following rules: ${contractData.arbitrationRules}`
+            : ""}. Judgment upon the award rendered by the arbitrator may be entered in any court
+          having jurisdiction to do so. Costs of arbitration, including attorney fees, will be
+          allocated by the arbitrator.
+        </p>
+      );
+    case "court":
+      return (
+        <p>
+          If a dispute arises under this Agreement, any party may take the matter to {courtState} state
+          court, jurisdiction of the county of {courtCounty}.
+        </p>
+      );
+    case "mediation":
+    case "mediation-arbitration":
+    default:
+      return (
+        <p>
+          If a dispute arises under this Agreement, the parties agree to first try to resolve the
+          dispute with the help of a mutually agreed-upon mediator in {courtCounty} County,{" "}
+          {courtState}. Any costs and fees other than attorney fees associated with the mediation shall
+          be shared equally by the parties. If it proves impossible to arrive at a mutually
+          satisfactory solution through mediation, the parties agree to submit the dispute to a
+          mutually agreed-upon arbitrator in {courtCounty} County, {courtState}. Judgment upon the
+          award rendered by the arbitrator may be entered in any court having jurisdiction to do so.
+          Costs of arbitration, including attorney fees, will be allocated by the arbitrator.
+        </p>
+      );
+  }
 }
 
 const ContractPreview = ({ contractData, onBack }: ContractPreviewProps) => {
@@ -189,11 +300,10 @@ const ContractPreview = ({ contractData, onBack }: ContractPreviewProps) => {
 
             <div className="section">
               <h3 className="font-bold mb-2">17. Resolving Disputes</h3>
-              {contractData.disputeResolution === "court" ? (
-                <p>If a dispute arises under this Agreement, any party may take the matter to California state court, jurisdiction of the county of Alameda.</p>
-              ) : (
-                <p>If a dispute arises under this Agreement, the parties agree to first try to resolve the dispute with the help of a mutually agreed-upon mediator in Alameda County, CA. Any costs and fees other than attorney fees associated with the mediation shall be shared equally by the parties. If it proves impossible to arrive at a mutually satisfactory solution through mediation, the parties agree to submit the dispute to a mutually agreed-upon arbitrator in Alameda County, CA. Judgment upon the award rendered by the arbitrator may be entered in any court having jurisdiction to do so. Costs of arbitration, including attorney fees, will be allocated by the arbitrator.</p>
-              )}
+              {renderDisputeClause(contractData)}
+              {contractData.additionalDisputeTerms ? (
+                <p className="mt-2">{contractData.additionalDisputeTerms}</p>
+              ) : null}
             </div>
 
             <div className="section">
