@@ -4,7 +4,7 @@ import React from 'react';
 import { 
   ExternalLink, Tag, Scale, Code, Palette, DollarSign, 
   Megaphone, Zap, TrendingUp, Building, Users, Network, 
-  Calendar, Shield, Rocket 
+  Calendar, Shield 
 } from 'lucide-react';
 import { Tool } from './tool';
 
@@ -21,7 +21,6 @@ const categoryIcons = {
   'Networking': Network,
   'Events': Calendar,
   'Insurance': Shield,
-  'Startup Accelerators': Rocket
 };
 
 interface ToolCardProps {

@@ -144,6 +144,15 @@ export const InvestorList: React.FC = () => {
           <div className="mt-4 bg-gradient-to-r from-blue-100 to-teal-100 text-blue-800 px-4 py-2 rounded-full inline-block text-sm font-semibold">
             {investors.length.toLocaleString()} investors in our database
           </div>
+          <p className="mt-5 text-base text-gray-600">
+            Looking for programs with published checks and equity?{' '}
+            <a
+              href="/accelerators"
+              className="font-semibold text-teal-700 hover:text-teal-900 underline underline-offset-2"
+            >
+              Browse accelerators, grants &amp; funding →
+            </a>
+          </p>
         </div>
 
         {/* Search Bar */}

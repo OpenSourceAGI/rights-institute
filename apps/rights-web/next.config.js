@@ -4,6 +4,7 @@ const nextConfig = {
   // compile them.
   transpilePackages: [
     'legal-terms-privacy-policy',
+    '@rights/accelerators',
     '@rights/contract-builder',
     '@rights/credit',
     '@rights/innovation-timeline',

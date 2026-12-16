@@ -355,174 +355,21 @@ export const tools: Tool[] = [
   },
   {
     id: '45',
-    name: 'OpenAI Converge',
-    description: '$1M investment for 5% equity in AI startups',
-    url: 'https://www.openai.fund',
-    category: 'Startup Accelerators',
-    problem: 'AI Startup Accelerator'
+    name: 'Accelerators directory',
+    description:
+      'Grants, funding resources, and accelerator programs with investment and equity terms',
+    url: '/accelerators',
+    category: 'Fundraising',
+    problem: 'Find accelerators & grants',
   },
   {
     id: '46',
-    name: 'Sequoia Arc',
-    description: '$1M investment for 10% equity from Sequoia Capital',
-    url: 'https://www.sequoiacap.com/',
-    category: 'Startup Accelerators',
-    problem: 'Venture Capital Accelerator'
+    name: 'VC playlist',
+    description: 'VC intro and fundraising playlist templates from Pillar',
+    url: 'https://www.pillar.vc/playlist/templates/',
+    category: 'Fundraising',
+    problem: 'Investor outreach templates',
   },
-  {
-    id: '47',
-    name: 'HF0 Residency',
-    description: '$1M investment for 5% equity in early-stage startups',
-    url: 'https://www.hf0.com',
-    category: 'Startup Accelerators',
-    problem: 'Early Stage Accelerator'
-  },
-  {
-    id: '48',
-    name: 'a16z Speedrun',
-    description: '$1M investment program from Andreessen Horowitz',
-    url: 'https://speedrun.a16z.com',
-    category: 'Startup Accelerators',
-    problem: 'Tech Startup Accelerator'
-  },
-  {
-    id: '49',
-    name: 'NEO Accelerator',
-    description: '$600K investment for 1.5% equity in student startups',
-    url: 'https://neo.com/accelerator',
-    category: 'Startup Accelerators',
-    problem: 'Student Entrepreneur Program'
-  },
-  {
-    id: '50',
-    name: 'South Park Commons',
-    description: '$400K + $600K guarantee for 7% equity',
-    url: 'https://www.southparkcommons.com/apply',
-    category: 'Startup Accelerators',
-    problem: 'Community-Driven Accelerator'
-  },
-  {
-    id: '51',
-    name: 'Y Combinator',
-    description: '$500K investment for 7% equity - world\'s top accelerator',
-    url: 'https://www.ycombinator.com/apply',
-    category: 'Startup Accelerators',
-    problem: 'Premier Startup Accelerator'
-  },
-  {
-    id: '52',
-    name: 'The Mint',
-    description: '$500K investment for 10% equity from BTV',
-    url: 'https://www.btv.vc/the-mint',
-    category: 'Startup Accelerators',
-    problem: 'Venture Capital Program'
-  },
-  {
-    id: '53',
-    name: 'Betaworks AI Camp',
-    description: '$500K investment program focused on AI startups',
-    url: 'https://www.betaworks.com/camp/application',
-    category: 'Startup Accelerators',
-    problem: 'AI Startup Incubator'
-  },
-  {
-    id: '54',
-    name: 'Boost VC',
-    description: '$500K investment for 15% equity in sci-fi startups',
-    url: 'https://www.boost.vc',
-    category: 'Startup Accelerators',
-    problem: 'Deep Tech Accelerator'
-  },
-  {
-    id: '55',
-    name: 'Accel Atoms',
-    description: '$500K-$1M investment for 8% equity from Accel',
-    url: 'https://www.accel.com/atoms',
-    category: 'Startup Accelerators',
-    problem: 'Enterprise Software Accelerator'
-  },
-  {
-    id: '56',
-    name: 'Antler',
-    description: '$200K-$250K investment for 8-9% equity globally',
-    url: 'https://www.antler.co/apply',
-    category: 'Startup Accelerators',
-    problem: 'Global Startup Generator'
-  },
-  {
-    id: '57',
-    name: 'Techstars',
-    description: '$220K investment for 5-7% equity with mentorship',
-    url: 'https://www.techstars.com/application-preview',
-    category: 'Startup Accelerators',
-    problem: 'Mentor-Driven Accelerator'
-  },
-  {
-    id: '58',
-    name: '500 Global',
-    description: 'Global venture capital and accelerator program',
-    url: 'https://500.co/accelerators/',
-    category: 'Startup Accelerators',
-    problem: 'Global Accelerator Network'
-  },
-  {
-    id: '59',
-    name: 'Afore Alpha',
-    description: 'Early-stage accelerator program from Afore Capital',
-    url: 'https://www.afore.vc/afore-alpha',
-    category: 'Startup Accelerators',
-    problem: 'Early Stage Program'
-  },
-  {
-    id: '60',
-    name: 'SOSV',
-    description: 'Multi-stage venture capital with accelerator programs',
-    url: 'https://sosv.com/apply/',
-    category: 'Startup Accelerators',
-    problem: 'Multi-Stage Accelerator'
-  },
-  {
-    id: '61',
-    name: 'PearX',
-    description: 'Up to $2M investment program from Pear VC',
-    url: 'https://pear.vc/pearx-application/',
-    category: 'Startup Accelerators',
-    problem: 'Pre-Seed Accelerator'
-  },
-  {
-    id: '62',
-    name: 'AI Grant',
-    description: 'Non-dilutive grants for AI research and startups',
-    url: 'https://aigrant.org',
-    category: 'Startup Accelerators',
-    problem: 'AI Research Grants'
-  },
-  {
-    id: '63',
-    name: 'MassChallenge',
-    description: 'Zero-equity accelerator with global programs',
-    url: 'https://masschallenge.org/apply',
-    category: 'Startup Accelerators',
-    problem: 'Zero-Equity Accelerator'
-  },
-  {
-    id: '64',
-    name: 'DoD SBIR',
-    description: 'Small Business Innovation Research grants from DoD',
-    url: 'https://www.sbir.gov',
-    category: 'Startup Accelerators',
-    problem: 'Government Innovation Grants'
-  },
-{
-  id: '65',
-  name: 'VC playlist',
-  description: 'vc playlist',
-  url: 'https://www.pillar.vc/playlist/templates/',
-  category: 'Startup Accelerators',
-  problem: 'Government Innovation Grants'
-}
-
-
 ];
 
 export const categories = [
@@ -539,5 +386,4 @@ export const categories = [
   { id: 'networking', name: 'Networking', icon: 'Network', count: tools.filter(t => t.category === 'Networking').length },
   { id: 'events', name: 'Events', icon: 'Calendar', count: tools.filter(t => t.category === 'Events').length },
   { id: 'insurance', name: 'Insurance', icon: 'Shield', count: tools.filter(t => t.category === 'Insurance').length },
-  { id: 'startup-accelerators', name: 'Startup Accelerators', icon: 'Rocket', count: tools.filter(t => t.category === 'Startup Accelerators').length }
 ];

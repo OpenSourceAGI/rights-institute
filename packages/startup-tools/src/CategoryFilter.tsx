@@ -3,7 +3,7 @@
 import React from 'react';
 import { 
   Grid3X3, Scale, Code, Palette, DollarSign, Megaphone, 
-  Zap, TrendingUp, Building, Users, Network, Calendar, Shield, Rocket
+  Zap, TrendingUp, Building, Users, Network, Calendar, Shield
 } from 'lucide-react';
 
 interface CategoryFilterProps {
@@ -19,7 +19,7 @@ interface CategoryFilterProps {
 
 const iconMap = {
   Grid3X3, Scale, Code, Palette, DollarSign, Megaphone,
-  Zap, TrendingUp, Building, Users, Network, Calendar, Shield, Rocket
+  Zap, TrendingUp, Building, Users, Network, Calendar, Shield
 };
 
 export const CategoryFilter: React.FC<CategoryFilterProps> = ({ 
