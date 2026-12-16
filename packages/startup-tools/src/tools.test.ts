@@ -35,8 +35,12 @@ describe('tools catalog', () => {
     expect(new Set(names).size).toBe(names.length);
   });
 
-  it('points every tool at an absolute http(s) url', () => {
+  it('points every tool at an absolute http(s) url or a same-site path', () => {
     for (const tool of tools) {
+      if (tool.url.startsWith('/')) {
+        expect(tool.url, tool.name).toMatch(/^\/[A-Za-z0-9/_-]+$/);
+        continue;
+      }
       expect(() => new URL(tool.url), `${tool.name}: ${tool.url}`).not.toThrow();
       expect(tool.url, tool.name).toMatch(/^https?:\/\//);
     }

@@ -19,6 +19,12 @@
     "jsx": "react-jsx",
     "ignoreDeprecations": "6.0",
     "paths": {
+      "@rights/accelerators": [
+        "../../packages/accelerators/src/index.ts"
+      ],
+      "@rights/accelerators/*": [
+        "../../packages/accelerators/src/*"
+      ],
       "@rights/contract-builder/*": [
         "../../packages/contract-builder/src/*"
       ],

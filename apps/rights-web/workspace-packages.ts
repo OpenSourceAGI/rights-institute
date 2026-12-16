@@ -6,6 +6,7 @@ import { resolve } from 'path';
  * `@rights/<name>` (barrel, where the package has an `index.ts`).
  */
 export const WORKSPACE_PACKAGES = [
+  'accelerators',
   'contract-builder',
   'credit',
   'innovation-timeline',

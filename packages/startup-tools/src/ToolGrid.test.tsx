@@ -65,16 +65,16 @@ describe('ToolGrid', () => {
   });
 
   it('translates a hyphenated category slug into its spaced category name', () => {
-    const acceleratorTool: Tool = {
+    const setupTool: Tool = {
       id: '4',
-      name: 'LaunchPad',
-      description: 'Accelerator application tracker',
-      url: 'https://example.com/launchpad',
-      category: 'startup accelerators',
-      problem: 'Hard to track applications',
+      name: 'FormFast',
+      description: 'Incorporate a Delaware C-corp',
+      url: 'https://example.com/formfast',
+      category: 'business setup',
+      problem: 'Company formation paperwork',
     };
-    render(<ToolGrid tools={[acceleratorTool]} searchTerm="" selectedCategory="startup-accelerators" />);
-    expect(screen.getByText('LaunchPad')).toBeInTheDocument();
+    render(<ToolGrid tools={[setupTool]} searchTerm="" selectedCategory="business-setup" />);
+    expect(screen.getByText('FormFast')).toBeInTheDocument();
   });
 
   it('combines search and category filters', () => {

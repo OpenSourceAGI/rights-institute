@@ -9,6 +9,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SITE_CATEGORIES, SITE_LINKS } from '@rights/site-shell/site-nav';
 import { blogPosts } from '@/lib/blog';
+import { acceleratorsNewsPosts } from '@/lib/accelerators-news';
 
 const DOCS_DIR = resolve(__dirname, '../content/docs');
 
@@ -69,6 +70,27 @@ describe('blogPosts', () => {
     expect(posts.map((post) => [post.title, post.date])).toEqual([
       ['Newer', '2026-03-04'],
       ['Older', '2026-01-02'],
+    ]);
+  });
+});
+
+describe('acceleratorsNewsPosts', () => {
+  it('keeps only accelerator funding posts, newest first, without the index', () => {
+    const posts = acceleratorsNewsPosts([
+      { url: '/docs/accelerators', data: { title: 'Accelerators & Funding News' } },
+      {
+        url: '/docs/accelerators/older',
+        data: { title: 'Older grant note', date: '2026-11-05' },
+      },
+      { url: '/docs/blog/unrelated', data: { title: 'Unrelated', date: '2026-12-01' } },
+      {
+        url: '/docs/accelerators/newer',
+        data: { title: 'Newer grant note', date: new Date('2026-12-10T00:00:00Z') },
+      },
+    ]);
+    expect(posts.map((post) => [post.title, post.date])).toEqual([
+      ['Newer grant note', '2026-12-10'],
+      ['Older grant note', '2026-11-05'],
     ]);
   });
 });
